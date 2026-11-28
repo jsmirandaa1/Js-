@@ -1,6 +1,6 @@
 # Plano – Crescimento nas redes com GTA 6 (memória do projeto)
 
-Última atualização: 18/11/2026 (véspera do lançamento do GTA 6, que libera 19/11 às 00:00 de Brasília, PS5/Xbox Series, sem PC).
+Última atualização: 28/11/2026 (nova frente: canal dark "Por Que o Brasil?"). Lançamento do GTA 6: 19/11/2026.
 
 ## Quem é o criador
 - TikTok @jhonlivesx com ~34k seguidores **não gamers** (público aleatório). Também tem canal no YouTube. Está começando agora no nicho de games.
@@ -49,3 +49,25 @@
 - Material oficial: kit de imprensa da Rockstar (`https://www.rockstargames.com/VI/media`): `GTAVI_Launch_Trailer.mp4`, `GTAVI_Pre-Load_Now.mp4`, `GTAVI_Screenshots.zip`. Não está no repositório (pesado): baixar de novo para uma pasta de trabalho com a estrutura `rs/tr/...` esperada pelos scripts. Fonte Anton: pacote npm `@fontsource/anton` (converter .woff → .ttf com fontTools).
 - Ambiente de nuvem "**Js-**" libera: rockstargames.com, media-rockstargames-com.akamaized.net, huggingface.co e CDNs do HF (necessário pro Whisper; usar `HF_HUB_DISABLE_XET=1`). YouTube é bloqueado.
 - Sempre conferir quadros do vídeo final antes de entregar (sincronia legenda × fala × cena).
+
+---
+
+# Frente 2 – Canal dark "Por Que o Brasil?" (decidido em 28/11/2026)
+
+**Por quê:** o usuário não quer canal dark de GTA 6 (medo de não monetizar) e quer um tema com **risco mínimo de desmonetização**. Escolha: curiosidades e explicações do dia a dia brasileiro ("Por que o Brasil é assim?"), com roteiro original, visual 100% desenhado no script, voz TTS fixa e trilha sintetizada.
+
+- Plano completo do canal (nomes, identidade visual, regras anti-desmonetização, banco de 10 episódios, legendas): `roteiros/porque-o-brasil.md`
+- **Voz:** Piper TTS pt_BR **"faber"** (escolhida pelo Claude; amostras de faber, cadu e jeff em `roteiros/amostras-voz/`). Gerar com `tools/tts_piper.sh texto.txt work/pqbr`. Números por extenso e siglas soletradas no texto do TTS.
+- **Montagem:** `WORK=work/pqbr python3 tools/build_pqbr_tomada.py`. O script desenha os motion graphics em PIL, alinha a legenda com o texto exato do roteiro (difflib × Whisper), gera trilha pizzicato e sfx e exporta vídeo + capa. A fonte Anton.ttf precisa estar no WORK. Para um novo episódio, copiar o script e trocar `DISP` + bloco de cenas.
+- Pexels: o acesso via proxy retornou "Invalid API key" em 28/11. Por isso os visuais foram 100% desenhados (o que é até melhor contra desmonetização).
+
+| Vídeo | Status | Arquivo |
+|---|---|---|
+| EP01 "Por que a tomada brasileira é diferente de todas?" | Pronto, não postado | `videos/pqbr_ep01_tomada.mp4` + `_capa.png` |
+
+## Próximos passos – Por Que o Brasil?
+1. Usuário escolher o **nome** e conferir o @ livre (sugestão: "Por Que o Brasil?", @porqueobrasil). Criar as contas (pode ser um canal novo, separado do de GTA).
+2. Ouvir as amostras de voz e confirmar a faber (ou trocar).
+3. Postar o EP01 (legendas prontas em `roteiros/porque-o-brasil.md`) e marcar conteúdo sintético se pedir.
+4. Roteirizar e montar EP02 "pão francês" e EP03 "trem de passageiros". Meta inicial: 1 por dia.
+5. Depois de ~10 Shorts: primeiro vídeo longo (8–12 min).
