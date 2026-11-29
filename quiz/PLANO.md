@@ -118,6 +118,8 @@ Como fazer um vídeo novo NN:
 
 - 29/11: **shapes01 — "Guess 100 Countries by Their Shape"** (sombra do país → preenche com a bandeira) + 20 shorts com cliffhanger + **checkpoints de retenção** nos cards de nível do longo ("GOT 20+ IN LEVEL 1? TOP 10%!" etc.).
 
+- 30/11: Usuário NÃO gostou de "países pelo formato" (difícil demais, não acha que vira) → descartado, não postar. Discutido: adicionar "brain games" que não são quiz (Spot the Difference, Odd One Out, Find the Hidden, Optical illusion, Memory test, Would You Rather, This or That). Próximos temas propostos: Guess the Emoji Puzzle, Would You Rather, Spot the Difference, Guess the Object Zoomed In, Guess the Animal by its Close-up.
+
 ## Próximos passos
 0. **FOCO ÚNICO: YouTube em inglês até monetizar.** Nada em português (decisão do usuário, 25/11 — evitar acúmulo). TikTok = só repost do mesmo arquivo, sem esforço extra.
    - Meta: entrar no Programa de Parcerias do YouTube (regra geral: 1.000 inscritos + 10 mi de views em Shorts em 90 dias, ou 4.000 h de exibição em vídeos longos; conferir no YouTube Studio › Ganhar dinheiro).
