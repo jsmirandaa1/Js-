@@ -96,6 +96,7 @@ def ensure_voice():
     for k in range(10):
         want[VN(f"end_yt{k}")] = f"How many did you find? Subscribe for part {NUMW[k + 1]}!"
         want[VN(f"end_soc{k}")] = f"How many did you find? Follow for part {NUMW[k + 1]}!"
+    want[VN("end_yt9")] = "How many did you find? Subscribe for more brain games!"; want[VN("end_soc9")] = "How many did you find? Follow for more brain games!"
     todo = {k: v for k, v in want.items() if k not in B.META or B.META[k]["text"] != v}
     if not todo: return
     import soundfile as sf
@@ -232,7 +233,7 @@ def cta_pill(plat):
     out = Image.new("RGBA", (w_ + 60, h_ + 60), (0, 0, 0, 0)); out.alpha_composite(glow_of(im, 18, (255, 80, 80) if yt else (255, 200, 90), 0.8), (30, 30)); out.alpha_composite(im, (30, 30)); return out
 @functools.lru_cache(None)
 def end_btn(plat, part):
-    yt = plat == "yt"; t_ = text_img(("SUBSCRIBE" if yt else "FOLLOW") + f" FOR PART {part}", F("anton", 68), fill=WHITE if yt else (24, 14, 2), shadow=False)
+    yt = plat == "yt"; t_ = text_img(("SUBSCRIBE" if yt else "FOLLOW") + (f" FOR PART {part}" if part <= 10 else " FOR MORE QUIZZES"), F("anton", 68), fill=WHITE if yt else (24, 14, 2), shadow=False)
     e = emoji("bell" if yt else "point_right", 120); w_, h_ = t_.width + e.width + 100, 150
     if yt: im = rrect((w_, h_), h_ // 2, (215, 30, 40, 255))
     else: im = grad(w_, h_, GOLD_L, GOLD_D).convert("RGBA"); im.putalpha(rrect((w_, h_), h_ // 2, (255, 255, 255, 255)).getchannel("A"))

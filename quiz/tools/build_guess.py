@@ -35,6 +35,7 @@ def ensure_voice():
         want[VN(f"cliff_yt{k}")] = f"The answer to the last one is in part {NUMW[k + 1]}! Subscribe so you don't miss it!"
         want[VN(f"cliff_soc{k}")] = f"The answer to the last one is in part {NUMW[k + 1]}! Follow so you don't miss it!"
     want[VN("recap")] = "The answer to the last part was..."
+    want[VN("end_yt9")] = "How many did you get? Subscribe for more quizzes!"; want[VN("end_soc9")] = "How many did you get? Follow for more quizzes!"
     todo = {k: v for k, v in want.items() if k not in B.META or B.META[k]["text"] != v}
     if not todo: return
     import soundfile as sf
@@ -96,7 +97,7 @@ def audio(TL, total, path):
             put(s0 + 0.2, "recap"); t2 = s0 + 0.2 + dur("recap") + 0.1; put(t2, f"a{sc['it'][1]}"); sfx(t2, "correct")
         elif sc["kind"] == "item":
             sfx(s0, "qstart")
-            for j in range(3): sfx(s0 + j, "tick" if j < 2 else "tick2")
+            for j in range(3): sfx(s0 + GD.GUESS_T - 3 + j, "tick" if j < 2 else "tick2")
             if sc.get("cliff"): sfx(s0 + GD.GUESS_T, "impact")
             else: sfx(s0 + GD.GUESS_T, "correct"); put(s0 + GD.GUESS_T + 0.15, f"a{sc['it'][1]}")
         else: put(s0 + 0.3, sc.get("endv", "outro")); sfx(s0, "whoosh")
@@ -163,9 +164,20 @@ def country_img(key, size, sil):
     fl.putalpha(mask); out.alpha_composite(fl); return out
 
 @functools.lru_cache(maxsize=256)
+def emoji_combo(key, size):
+    names = key.split("+"); n = len(names); es = int(size * (0.62 if n == 2 else 0.46)); gap = int(es * 0.42)
+    w_ = n * es + (n - 1) * gap; im = Image.new("RGBA", (w_, es), (0, 0, 0, 0)); x = 0
+    for j, nm in enumerate(names):
+        im.alpha_composite(Image.open(A + f"e_{nm.lower().replace(' ', '_')}_3d.png").convert("RGBA").resize((es, es), Image.LANCZOS), (x, 0)); x += es
+        if j < n - 1:
+            ImageDraw.Draw(im).text((x + gap / 2, es / 2), "+", font=F("anton", int(es * 0.55)), anchor="mm", fill=GOLD_L); x += gap
+    return im
+
+@functools.lru_cache(maxsize=256)
 def animal(f, size, sil):
     if MODE == "flag": return flag_img(f, size)
     if MODE == "shape": return country_img(f, size, sil)
+    if MODE == "emoji": return emoji_combo(f, size)
     e = Image.open(A + f"e_{efile(f)}_3d.png").convert("RGBA").resize((size, size), Image.LANCZOS)
     if not sil: return e
     s = Image.new("RGBA", e.size, (8, 8, 10, 255)); s.putalpha(e.getchannel("A")); return s
@@ -195,7 +207,7 @@ def item_draw(img, sc, tl, cx, cy, size, name_y, name_size, timer_xy, timer_scal
     sp = spotlight(int(size * 2.2), int(size * 2.2), col); paste_c(img, sp, cx, cy, alpha=0.55 + 0.1 * math.sin(tl * 3))
     if tl < G:
         sc_ = 0.85 + 0.15 * eback(tl / 0.3); paste_c(img, animal(f, size, True), cx, cy + 6 * math.sin(tl * 2.5), scale=sc_)
-        paste_c(img, gold_text_cached_q(), cx + size * 0.42, cy - size * 0.42, scale=0.9 + 0.08 * math.sin(tl * 6))
+        if MODE != "emoji": paste_c(img, gold_text_cached_q(), cx + size * 0.42, cy - size * 0.42, scale=0.9 + 0.08 * math.sin(tl * 6))
     else:
         r = tl - G; p = min(1, r / 0.25); pop = 1 + 0.12 * math.sin(min(1, r / 0.35) * math.pi)
         paste_c(img, animal(f, size, True), cx, cy, alpha=1 - p, scale=pop)
@@ -203,7 +215,7 @@ def item_draw(img, sc, tl, cx, cy, size, name_y, name_size, timer_xy, timer_scal
         paste_c(img, animal(f, size, False), cx, cy, alpha=p, scale=pop)
         paste_c(img, name_img(show, name_size), cx, name_y, scale=eback(r / 0.3))
         if r < 0.2: img.alpha_composite(Image.new("RGBA", img.size, (255, 230, 160, int(70 * (1 - r / 0.2)))))
-    if tl < G: e = tl; frac = 1 - e / G; num = 3 - int(e); pulse = max(0, 1 - (e % 1) / 0.25)
+    if tl < G: e = tl; frac = 1 - e / G; num = int(G) - int(e); pulse = max(0, 1 - (e % 1) / 0.25)
     else: frac, num, pulse = 1, 0, 0
     paste_c(img, B.timer(frac, num, pulse, done=tl >= G, urgent=(tl > G - 1)), *timer_xy, scale=timer_scale)
 
@@ -226,7 +238,7 @@ def frame_long(t):
         paste_c(img, gold_text_cached2(getattr(GD, "TITLE1", "GUESS 100 ANIMALS"), 150), W / 2, 420, scale=eback(tl / 0.5))
         paste_c(img, gold_text_cached2(getattr(GD, "TITLE2", "BY THEIR SHADOW"), 100, white=True), W / 2, 570, scale=eback((tl - 0.3) / 0.5))
         if tl > 1.2: paste_c(img, text_img("EASY  •  MEDIUM  •  HARD  •  IMPOSSIBLE", F("bebas", 60), fill=(220, 220, 220), spacing=4), W / 2, 700, alpha=ease((tl - 1.2) / 0.4))
-        if tl > 2.0: paste_c(img, text_img("3 SECONDS EACH", F("bebas", 60), fill=GOLD_L, spacing=4), W / 2, 780, alpha=ease((tl - 2.0) / 0.4))
+        if tl > 2.0: paste_c(img, text_img(f"{int(GD.GUESS_T)} SECONDS EACH", F("bebas", 60), fill=GOLD_L, spacing=4), W / 2, 780, alpha=ease((tl - 2.0) / 0.4))
     elif sc["kind"] == "level":
         li = sc["li"]; name, col, _ = GD.LEVELS[li]
         paste_c(img, spotlight(1200, 900, col), W / 2, H / 2, alpha=0.6)
@@ -316,7 +328,7 @@ def cta_pill(plat):
 
 @functools.lru_cache(None)
 def end_btn(plat, part):
-    yt = plat == "yt"; t_ = text_img(("SUBSCRIBE" if yt else "FOLLOW") + f" FOR PART {part}", F("anton", 68), fill=WHITE if yt else (24, 14, 2), shadow=False)
+    yt = plat == "yt"; t_ = text_img(("SUBSCRIBE" if yt else "FOLLOW") + (f" FOR PART {part}" if part <= 10 else " FOR MORE QUIZZES"), F("anton", 68), fill=WHITE if yt else (24, 14, 2), shadow=False)
     e = emoji("bell" if yt else "point_right", 120); w_, h_ = t_.width + e.width + 100, 150
     if yt: im = rrect((w_, h_), h_ // 2, (215, 30, 40, 255))
     else: im = grad(w_, h_, GOLD_L, GOLD_D).convert("RGBA"); im.putalpha(rrect((w_, h_), h_ // 2, (255, 255, 255, 255)).getchannel("A"))

@@ -122,6 +122,8 @@ Como fazer um vídeo novo NN:
 
 - 30/11: **spot01 — Spot the Difference** (1º "brain game" não-quiz): cenas temáticas com emojis 3D, 3–5 diferenças (some, troca de cor, troca de objeto, espelhado, tamanho), 28 puzzles em 4 níveis (~8:14) + 10 shorts (3 puzzles, ~46s) _yt/_soc. Script `tools/build_spot.py` + `tools/spot01_data.py`.
 
+- 30/11: **emoji01 — Guess the Word by Emojis** (60 puzzles: ☀️+🌼=Sunflower … 🦇+🌳=Battery), 5s cada, longo ~8:12 + 10 shorts _yt/_soc. Modo "emoji" no `build_guess.py`. Última parte das séries agora diz "FOR MORE QUIZZES" (não "Part 11").
+
 ## Próximos passos
 0. **FOCO ÚNICO: YouTube em inglês até monetizar.** Nada em português (decisão do usuário, 25/11 — evitar acúmulo). TikTok = só repost do mesmo arquivo, sem esforço extra.
    - Meta: entrar no Programa de Parcerias do YouTube (regra geral: 1.000 inscritos + 10 mi de views em Shorts em 90 dias, ou 4.000 h de exibição em vídeos longos; conferir no YouTube Studio › Ganhar dinheiro).
