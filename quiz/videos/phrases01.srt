@@ -1,0 +1,263 @@
+1
+00:00:00,400 --> 00:00:08,835
+Can you guess the phrase from the emojis? Sixty famous sayings, from easy to impossible. Six seconds each. Let's go!
+
+2
+00:00:09,135 --> 00:00:11,570
+Level one: easy!
+
+3
+00:00:17,720 --> 00:00:20,370
+Time Is Money!
+
+4
+00:00:26,520 --> 00:00:29,170
+Piece of Cake!
+
+5
+00:00:35,320 --> 00:00:37,970
+Love Birds!
+
+6
+00:00:44,120 --> 00:00:46,770
+Rain Check!
+
+7
+00:00:52,920 --> 00:00:55,570
+Couch Potato!
+
+8
+00:01:01,720 --> 00:01:04,370
+Cold Feet!
+
+9
+00:01:10,520 --> 00:01:13,170
+Night Owl!
+
+10
+00:01:19,320 --> 00:01:21,970
+Early Bird!
+
+11
+00:01:28,120 --> 00:01:30,770
+Top Dog!
+
+12
+00:01:36,920 --> 00:01:39,570
+Cash Cow!
+
+13
+00:01:45,720 --> 00:01:48,370
+Hot Potato!
+
+14
+00:01:54,520 --> 00:01:57,170
+Snail Mail!
+
+15
+00:02:03,320 --> 00:02:05,970
+Smart Cookie!
+
+16
+00:02:12,120 --> 00:02:14,770
+Brain Freeze!
+
+17
+00:02:20,920 --> 00:02:23,570
+Bear Hug!
+
+18
+00:02:23,870 --> 00:02:28,601
+Level two: medium! Got ten or more so far? You're doing great!
+
+19
+00:02:34,751 --> 00:02:37,401
+Time Flies!
+
+20
+00:02:43,551 --> 00:02:46,201
+Hit the Books!
+
+21
+00:02:52,351 --> 00:02:55,001
+Cry Over Spilled Milk!
+
+22
+00:03:01,151 --> 00:03:03,801
+Cold Turkey!
+
+23
+00:03:09,951 --> 00:03:12,601
+Apple of My Eye!
+
+24
+00:03:18,751 --> 00:03:21,401
+Break the Ice!
+
+25
+00:03:27,551 --> 00:03:30,201
+Money Talks!
+
+26
+00:03:36,351 --> 00:03:39,001
+Cherry on Top!
+
+27
+00:03:45,151 --> 00:03:47,801
+Monkey Business!
+
+28
+00:03:53,951 --> 00:03:56,601
+Rocket Science!
+
+29
+00:04:02,751 --> 00:04:05,401
+Bad Apple!
+
+30
+00:04:11,551 --> 00:04:14,201
+Fish Out of Water!
+
+31
+00:04:20,351 --> 00:04:23,001
+Second Nature!
+
+32
+00:04:29,151 --> 00:04:31,801
+Dark Horse!
+
+33
+00:04:37,951 --> 00:04:40,601
+Cool as a Cucumber!
+
+34
+00:04:40,901 --> 00:04:45,759
+Level three: hard! Only a few people make it this far.
+
+35
+00:04:51,909 --> 00:04:54,559
+When Pigs Fly!
+
+36
+00:05:00,709 --> 00:05:03,359
+Cat Got Your Tongue!
+
+37
+00:05:09,509 --> 00:05:12,159
+Under the Weather!
+
+38
+00:05:18,309 --> 00:05:20,959
+Hit the Road!
+
+39
+00:05:27,109 --> 00:05:29,759
+Head in the Clouds!
+
+40
+00:05:35,909 --> 00:05:38,559
+Chicken Out!
+
+41
+00:05:44,709 --> 00:05:47,359
+Beauty Sleep!
+
+42
+00:05:53,509 --> 00:05:56,159
+Over the Moon!
+
+43
+00:06:02,309 --> 00:06:04,959
+A Drop in the Ocean!
+
+44
+00:06:11,109 --> 00:06:13,759
+Walking on Eggshells!
+
+45
+00:06:19,909 --> 00:06:22,559
+Heartbreaker!
+
+46
+00:06:28,709 --> 00:06:31,359
+Break a Leg!
+
+47
+00:06:37,509 --> 00:06:40,159
+Spill the Tea!
+
+48
+00:06:46,309 --> 00:06:48,959
+Top Secret!
+
+49
+00:06:55,109 --> 00:06:57,759
+Sweet Dreams!
+
+50
+00:06:58,059 --> 00:07:02,154
+Level four: impossible! These are tricky. Good luck!
+
+51
+00:07:08,304 --> 00:07:10,954
+Once in a Blue Moon!
+
+52
+00:07:17,104 --> 00:07:19,754
+Raining Cats and Dogs!
+
+53
+00:07:25,904 --> 00:07:28,554
+Elephant in the Room!
+
+54
+00:07:34,704 --> 00:07:37,354
+Let the Cat Out of the Bag!
+
+55
+00:07:43,504 --> 00:07:46,154
+The Early Bird Gets the Worm!
+
+56
+00:07:52,304 --> 00:07:54,954
+Burn the Midnight Oil!
+
+57
+00:08:01,104 --> 00:08:03,754
+Cost an Arm and a Leg!
+
+58
+00:08:09,904 --> 00:08:12,554
+Cry Wolf!
+
+59
+00:08:18,704 --> 00:08:21,354
+Go Bananas!
+
+60
+00:08:27,504 --> 00:08:30,154
+Hold Your Horses!
+
+61
+00:08:36,304 --> 00:08:38,954
+Pig Out!
+
+62
+00:08:45,104 --> 00:08:47,754
+Sweet Tooth!
+
+63
+00:08:53,904 --> 00:08:56,554
+Heart of Gold!
+
+64
+00:09:02,704 --> 00:09:05,354
+Pie in the Sky!
+
+65
+00:09:11,504 --> 00:09:14,154
+Chill Out!
+
+66
+00:09:14,554 --> 00:09:23,699
+How many phrases did you get right? Comment your score, and subscribe to BrainRush Quiz for more brain games!
