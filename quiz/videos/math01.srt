@@ -1,0 +1,183 @@
+1
+00:00:00,400 --> 00:00:09,525
+Only geniuses can solve these emoji math puzzles! Forty puzzles, from easy to impossible. Ten seconds each. Let's go!
+
+2
+00:00:09,825 --> 00:00:12,260
+Level one: easy!
+
+3
+00:00:22,410 --> 00:00:25,460
+The answer is 16!!
+
+4
+00:00:35,610 --> 00:00:38,660
+The answer is 23!!
+
+5
+00:00:48,810 --> 00:00:51,860
+The answer is 19!!
+
+6
+00:01:02,010 --> 00:01:05,060
+The answer is 14!!
+
+7
+00:01:15,210 --> 00:01:18,260
+The answer is 14!!
+
+8
+00:01:28,410 --> 00:01:31,460
+The answer is 8!!
+
+9
+00:01:41,610 --> 00:01:44,660
+The answer is 18!!
+
+10
+00:01:54,810 --> 00:01:57,860
+The answer is 20!!
+
+11
+00:02:08,010 --> 00:02:11,060
+The answer is 12!!
+
+12
+00:02:21,210 --> 00:02:24,260
+The answer is 17!!
+
+13
+00:02:24,560 --> 00:02:29,642
+Level two: medium! Watch out for the order of operations!
+
+14
+00:02:39,792 --> 00:02:42,842
+The answer is 35!!
+
+15
+00:02:52,992 --> 00:02:56,042
+The answer is 77!!
+
+16
+00:03:06,192 --> 00:03:09,242
+The answer is 62!!
+
+17
+00:03:19,392 --> 00:03:22,442
+The answer is 15!!
+
+18
+00:03:32,592 --> 00:03:35,642
+The answer is 28!!
+
+19
+00:03:45,792 --> 00:03:48,842
+The answer is 12!!
+
+20
+00:03:58,992 --> 00:04:02,042
+The answer is 75!!
+
+21
+00:04:12,192 --> 00:04:15,242
+The answer is 35!!
+
+22
+00:04:25,392 --> 00:04:28,442
+The answer is 28!!
+
+23
+00:04:38,592 --> 00:04:41,642
+The answer is 27!!
+
+24
+00:04:41,942 --> 00:04:46,801
+Level three: hard! Only a few people make it this far.
+
+25
+00:04:56,951 --> 00:05:00,001
+The answer is 60!!
+
+26
+00:05:10,151 --> 00:05:13,201
+The answer is 43!!
+
+27
+00:05:23,351 --> 00:05:26,401
+The answer is 12!!
+
+28
+00:05:36,551 --> 00:05:39,601
+The answer is 37!!
+
+29
+00:05:49,751 --> 00:05:52,801
+The answer is 21!!
+
+30
+00:06:02,951 --> 00:06:06,001
+The answer is 14!!
+
+31
+00:06:16,151 --> 00:06:19,201
+The answer is 16!!
+
+32
+00:06:29,351 --> 00:06:32,401
+The answer is 31!!
+
+33
+00:06:42,551 --> 00:06:45,601
+The answer is 58!!
+
+34
+00:06:55,751 --> 00:06:58,801
+The answer is 37!!
+
+35
+00:06:59,101 --> 00:07:04,419
+Level four: impossible! Only one percent solve these. Good luck!
+
+36
+00:07:14,569 --> 00:07:17,619
+The answer is 75!!
+
+37
+00:07:27,769 --> 00:07:30,819
+The answer is 94!!
+
+38
+00:07:40,969 --> 00:07:44,019
+The answer is 31!!
+
+39
+00:07:54,169 --> 00:07:57,219
+The answer is 133!!
+
+40
+00:08:07,369 --> 00:08:10,419
+The answer is 19!!
+
+41
+00:08:20,569 --> 00:08:23,619
+The answer is 78!!
+
+42
+00:08:33,769 --> 00:08:36,819
+The answer is 32!!
+
+43
+00:08:46,969 --> 00:08:50,019
+The answer is 27!!
+
+44
+00:09:00,169 --> 00:09:03,219
+The answer is 162!!
+
+45
+00:09:13,369 --> 00:09:16,419
+The answer is 190!!
+
+46
+00:09:16,819 --> 00:09:25,279
+How many did you solve? Comment your score, and subscribe to BrainRush Quiz for more brain games!
