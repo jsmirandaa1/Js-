@@ -163,9 +163,38 @@ def country_img(key, size, sil):
     edge = mask.filter(ImageFilter.MaxFilter(7)); out = Image.new("RGBA", (W_, H_), GOLD_L + (0,)); out.putalpha(edge)
     fl.putalpha(mask); out.alpha_composite(fl); return out
 
+@functools.lru_cache(maxsize=128)
+def math_img(key, size, reveal):
+    _, es_, vs, li = key.split("|"); E = es_.split(","); a, b, c = [int(x) for x in vs.split(",")]; li = int(li)
+    em = lambda i, s_: Image.open(A + f"e_{E[i].lower().replace(' ', '_')}_3d.png").convert("RGBA").resize((s_, s_), Image.LANCZOS)
+    es = int(size * 0.205); fz = int(es * 0.8)
+    def line(toks, box=False):
+        parts = []
+        for t in toks:
+            if isinstance(t, int): parts.append(em(t, es))
+            else: parts.append(text_img(t, F("anton", fz), fill=GOLD_L if t in "+-×=" or t == "?" else WHITE, shadow=False))
+        gap = int(es * 0.18); w_ = sum(p.width for p in parts) + gap * (len(parts) - 1); im = Image.new("RGBA", (w_ + 40, es + 24), (0, 0, 0, 0)); x = 20
+        if box: im = rrect((w_ + 40, es + 24), 22, (40, 32, 12, 230), GOLD + (255,), 4)
+        for p in parts: im.alpha_composite(p, (x, (im.height - p.height) // 2)); x += p.width + gap
+        return im
+    L = [line([0, "+", 0, "+", 0, "=", str(3 * a)]), line([0, "+", 1, "+", 1, "=", str(a + 2 * b)]), line([1, "+", 2, "+", 2, "=", str(b + 2 * c)])]
+    q = {0: [0, "+", 1, "+", 2], 1: [0, "+", 1, "×", 2], 2: [0, "×", 1, "-", 2], 3: [0, "+", 0, "×", 1, "-", 2]}[li]
+    L.append(line(q + ["=", "?"], box=True))
+    if reveal:
+        parts = []
+        for i, v in enumerate((a, b, c)):
+            im = Image.new("RGBA", (int(es * 2.3), es), (0, 0, 0, 0)); im.alpha_composite(em(i, int(es * 0.8)), (0, int(es * 0.1)))
+            ImageDraw.Draw(im).text((int(es * 0.9), es // 2), f"={v}", font=F("anton", int(fz * 0.8)), anchor="lm", fill=(120, 230, 140)); parts.append(im)
+        row = Image.new("RGBA", (sum(p.width for p in parts), es), (0, 0, 0, 0)); x = 0
+        for p in parts: row.alpha_composite(p, (x, 0)); x += p.width
+        L.append(row)
+    W_ = max(l.width for l in L); H_ = sum(l.height for l in L) + 10 * (len(L) - 1); out = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); y = 0
+    for l in L: out.alpha_composite(l, ((W_ - l.width) // 2, y)); y += l.height + 10
+    return out
+
 @functools.lru_cache(maxsize=256)
 def emoji_combo(key, size):
-    names = key.split("+"); n = len(names); es = int(size * (0.62 if n == 2 else 0.46)); gap = int(es * 0.42)
+    names = key.split("+"); n = len(names); es = int(size * {1: 0.8, 2: 0.62, 3: 0.46}.get(n, 0.33)); gap = int(es * 0.42)
     w_ = n * es + (n - 1) * gap; im = Image.new("RGBA", (w_, es), (0, 0, 0, 0)); x = 0
     for j, nm in enumerate(names):
         im.alpha_composite(Image.open(A + f"e_{nm.lower().replace(' ', '_')}_3d.png").convert("RGBA").resize((es, es), Image.LANCZOS), (x, 0)); x += es
@@ -178,6 +207,7 @@ def animal(f, size, sil):
     if MODE == "flag": return flag_img(f, size)
     if MODE == "shape": return country_img(f, size, sil)
     if MODE == "emoji": return emoji_combo(f, size)
+    if MODE == "math": return math_img(f, size, not sil)
     e = Image.open(A + f"e_{efile(f)}_3d.png").convert("RGBA").resize((size, size), Image.LANCZOS)
     if not sil: return e
     s = Image.new("RGBA", e.size, (8, 8, 10, 255)); s.putalpha(e.getchannel("A")); return s
@@ -194,7 +224,14 @@ def lvl_chip(li):
     im = rrect((t_.width + 70, t_.height + 26), (t_.height + 26) // 2, col + (255,)); im.alpha_composite(t_, (35, 13)); return im
 
 @functools.lru_cache(maxsize=256)
-def name_img(txt, size): return gold_text(txt.upper(), F("anton", size))
+def name_img(txt, size):
+    f = F("anton", size); lines = wrap(txt.upper(), f, 1000)
+    if len(lines) > 2: f = F("anton", int(size * 0.8)); lines = wrap(txt.upper(), f, 1000)
+    ims = [gold_text(l, f) for l in lines]
+    if len(ims) == 1: return ims[0]
+    h = sum(i.height for i in ims) - 45 * (len(ims) - 1); out = Image.new("RGBA", (max(i.width for i in ims), h), (0, 0, 0, 0)); y = 0
+    for i in ims: out.alpha_composite(i, ((out.width - i.width) // 2, y)); y += i.height - 45
+    return out
 
 def progress(img, gi, x0, x1, y, h=14):
     d = ImageDraw.Draw(img); seg = (x1 - x0) / N
@@ -207,7 +244,7 @@ def item_draw(img, sc, tl, cx, cy, size, name_y, name_size, timer_xy, timer_scal
     sp = spotlight(int(size * 2.2), int(size * 2.2), col); paste_c(img, sp, cx, cy, alpha=0.55 + 0.1 * math.sin(tl * 3))
     if tl < G:
         sc_ = 0.85 + 0.15 * eback(tl / 0.3); paste_c(img, animal(f, size, True), cx, cy + 6 * math.sin(tl * 2.5), scale=sc_)
-        if MODE != "emoji": paste_c(img, gold_text_cached_q(), cx + size * 0.42, cy - size * 0.42, scale=0.9 + 0.08 * math.sin(tl * 6))
+        if MODE not in ("emoji", "math"): paste_c(img, gold_text_cached_q(), cx + size * 0.42, cy - size * 0.42, scale=0.9 + 0.08 * math.sin(tl * 6))
     else:
         r = tl - G; p = min(1, r / 0.25); pop = 1 + 0.12 * math.sin(min(1, r / 0.35) * math.pi)
         paste_c(img, animal(f, size, True), cx, cy, alpha=1 - p, scale=pop)
@@ -287,15 +324,15 @@ def frame_short(k, t, TL):
         paste_c(img, recap_chip(), WS / 2, 410)
         paste_c(img, text_img(f"PART {k+1}", F("anton", 60), fill=WHITE), WS / 2, 495)
         t2 = 0.2 + dur("recap") + 0.1
-        item_draw(img, sc, (GD.GUESS_T - 0.01) if tl < t2 else GD.GUESS_T + (tl - t2), WS / 2, 890, SZ_S, 1280, 120, (WS / 2, 1450), 0.7)
+        item_draw(img, sc, (GD.GUESS_T - 0.01) if tl < t2 else GD.GUESS_T + (tl - t2), WS / 2, 880, SZ_S, 1270, 120, (WS / 2, 1490), 0.7)
     elif sc["kind"] == "item":
         n = items_.index(sc)
         paste_c(img, lvl_chip(sc["it"][0]), WS / 2, 410)
         paste_c(img, text_img(f"PART {k+1}   •   {n+1} / {len(items_)}", F("anton", 60), fill=WHITE), WS / 2, 495)
         if sc.get("cliff") and tl >= GD.GUESS_T:
-            item_draw(img, sc, GD.GUESS_T - 0.01, WS / 2, 890, SZ_S, 1280, 120, (WS / 2, 1450), 0.7)
+            item_draw(img, sc, GD.GUESS_T - 0.01, WS / 2, 880, SZ_S, 1270, 120, (WS / 2, 1490), 0.7)
             paste_c(img, cliff_pill(PLAT, k + 2), WS / 2, 1300, scale=eback((tl - GD.GUESS_T) / 0.35) * (1 + 0.04 * math.sin(tl * 6)))
-        else: item_draw(img, sc, tl, WS / 2, 890, SZ_S, 1280, 120, (WS / 2, 1450), 0.7)
+        else: item_draw(img, sc, tl, WS / 2, 880, SZ_S, 1270, 120, (WS / 2, 1490), 0.7)
     else:
         paste_c(img, S.gold_text_cached_v("HOW MANY", 150), WS / 2, 720, scale=eback(tl / 0.3))
         paste_c(img, S.gold_text_cached_v("DID YOU GET?", 150), WS / 2, 900, scale=eback((tl - 0.15) / 0.3))
