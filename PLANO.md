@@ -92,3 +92,12 @@
 2. Decidir se vira canal próprio (nome) e a linha de temas (eventos/mistérios do Brasil × oceano/mistério igual ao ChronosVerso).
 3. Se a voz Piper cansar no formato longo, usar ElevenLabs gravado pelo usuário (o script aceita trocar os .wav em work/<tema>/voz/).
 4. Com a chave do Pexels funcionando, misturar vídeo real com IA pra reduzir o risco de "conteúdo inautêntico".
+
+### Atualização 02/12 – Césio-137 v2 (versão profissional)
+- Usuário não gostou da v1 (voz Piper ruim, pouco profissional, thumb parecida demais com a do ChronosVerso). Pediu vídeo com 10+ min.
+- Roteiro expandido para 10 capítulos (`roteiros/longo-cesio137.json` / `-narracao.md`). **Narração gravada pelo usuário no ElevenLabs** (voz "Mentor", Multilingual v2). Ele colou o cabeçalho do arquivo junto, e a voz também leu os títulos dos capítulos: tudo isso foi cortado via Whisper (`work/cesio2/cuts.json`).
+- **Pedido de usar trechos de vídeos de outros canais e TV: recusado** (direito autoral = Content ID/strike). No lugar, usei fotos reais com licença livre (IAEA CC BY 2.0, Mapillary CC BY-SA, Commons domínio público) com tarja "FOTO REAL" + crédito, além de infográficos animados (contador 112.800/249, memorial das 4 vítimas, curva de meia-vida, escala INES), cartelas de data em máquina de escrever, sound design (Geiger, máquina de escrever, impactos) e enquadramentos aberto/detalhe a cada ~6s.
+- Capa nova com estilo próprio: "BRILHO MORTAL" em Anton branco/ciano com brilho e selo amarelo "GOIÂNIA, 1987".
+- Arquivos: `videos/cesio137_v2.mp4` (11min11s, 2 passadas a 900k para caber em <100 MB no GitHub), `videos/cesio137_v2_capa.jpg`, descrição + créditos em `roteiros/longo-cesio137-descricao.md`. Script: `tools/build_cesio_v2.py`.
+- Wikimedia limita muito (429): usar thumbs de tamanho padrão (1920/1280/960px) e pausas entre downloads. A Agência Brasil não tem banco de fotos do caso com licença livre.
+- Próximo: feedback do usuário sobre a v2 → publicar → decidir nome/linha do canal.

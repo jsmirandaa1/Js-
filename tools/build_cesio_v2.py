@@ -353,7 +353,7 @@ w = wave.open(f"{WK}/mix.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.se
 # ---------------- encode ----------------
 p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                       "-i", f"{WK}/mix.wav", "-vf", "vignette=PI/5,format=yuv420p", "-af", "loudnorm=I=-14:TP=-1.5",
-                      "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
+                      "-c:v", "libx264", "-preset", "medium", "-crf", "25", "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
                       "-shortest", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 for n in range(int(DUR * FPS)):
     p.stdin.write(frame(n / FPS).tobytes())
