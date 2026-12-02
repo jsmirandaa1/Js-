@@ -294,6 +294,7 @@ def frame(t):
 
 if os.environ.get("PREVIEW"):
     for x in map(float, os.environ["PREVIEW"].split(",")): frame(x).save(f"{WK}/prev_{x:06.1f}.png")
+    print("CAPS", [(c[3] if c[0] == "cap" else "TITULO", f"{int(c[1]//60):02d}:{int(c[1]%60):02d}") for c in cards])
     print([(round(s[0], 1), s[2][0], s[2][1][-12:] if isinstance(s[2][1], str) else s[2][1]) for s in shots][:80]); sys.exit()
 
 # ---------------- áudio: narração deslocada + trilha + sound design ----------------

@@ -8,9 +8,15 @@ Em setembro de 1987, um pó que brilhava em azul transformou Goiânia no cenári
 
 00:00 Abertura
 01:05 Cap. 1 – O aparelho esquecido
-02:30 Cap. 2 – O roubo
-03:30 Cap. 3 – O brilho azul
-(confira os tempos dos capítulos no vídeo final antes de publicar)
+02:29 Cap. 2 – O roubo
+03:24 Cap. 3 – O brilho azul
+04:25 Cap. 4 – A menina
+05:02 Cap. 5 – A viagem de ônibus
+05:52 Cap. 6 – A cidade em pânico
+06:34 Cap. 7 – O remédio azul
+07:45 Cap. 8 – Apagar uma cidade
+08:32 Cap. 9 – Trezentos anos
+09:30 Cap. 10 – O que ficou
 
 Em memória de Leide das Neves Ferreira, Maria Gabriela Ferreira, Israel Baptista dos Santos, Admilson Alves de Souza e de todas as vítimas do césio-137.
 
