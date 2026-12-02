@@ -71,3 +71,24 @@
 3. Postar o EP01 (legendas prontas em `roteiros/porque-o-brasil.md`) e marcar conteúdo sintético se pedir.
 4. Roteirizar e montar EP02 "pão francês" e EP03 "trem de passageiros". Meta inicial: 1 por dia.
 5. Depois de ~10 Shorts: primeiro vídeo longo (8–12 min).
+
+---
+
+# Frente 3 – Vídeo longo estilo documentário (decidido em 02/12/2026)
+
+**Referência:** canal **ChronosVerso** (@ChronosVerso). Em 02/12 tinha 13,7 mil inscritos e 26 vídeos em ~1 mês (1 vídeo longo por dia, de 12 a 26 min). Hits: Chernobyl 1,4 mi, Orcas 1,4 mi, Faroleiros 1,1 mi, Titanic 925 mil. Fórmula: "Por que é IMPOSSÍVEL explorar X" / "Por que você JAMAIS gostaria de encontrar X". Capa com imagem de IA escura e 2–3 palavras vermelhas em fonte serifada.
+
+**Piloto:** "Por que o pior acidente radioativo do Brasil começou com um brilho azul?" (Césio-137, Goiânia 1987). Tudo feito no ambiente:
+- Roteiro + prompts das cenas: `roteiros/longo-cesio137.json` (41 segmentos, 8 capítulos).
+- `tools/longo_gen.py`: voz Piper faber por segmento + imagens **SD-Turbo rodando local na CPU** (768x432, 2 passos, ~15–40s por imagem). Licença Stability AI Community: uso comercial grátis abaixo de US$ 1M/ano, **precisa registrar** em stability.ai/community-license antes de monetizar.
+- `tools/longo_build.py`: 1920x1080 24fps, Ken Burns + dissolve, cartelas de capítulo, trilha ambiente sintetizada com ducking, capa 1280x720 com fonte Playfair Black vermelha. Sem granulado (o arquivo ia pra 1 GB); crf 23 (~90 MB pra 7 min).
+- Resultado: `videos/longo_cesio137.mp4` (6min45s) + `videos/longo_cesio137_capa.jpg`. **Não postado.**
+- Cuidados: não gerar imagem de vítimas reais (a IA gerou uma criança na cena da Leide e foi trocada por boneca/cadeira vazia); não usar cenas fortes, pra evitar anúncio limitado.
+- Fontes no work/: Anton.ttf, Playfair-Black.ttf (npm @fontsource, converter woff→ttf) e voz em work/voices/. O work/ não vai pro git.
+- Pexels: o usuário vai gerar a chave em pexels.com/api e salvar em Network secrets (host api.pexels.com, header Authorization, **valor sem "Bearer"**).
+
+## Próximos passos – vídeo longo
+1. Usuário assistir o piloto e dar feedback (voz, ritmo, imagens, duração).
+2. Decidir se vira canal próprio (nome) e a linha de temas (eventos/mistérios do Brasil × oceano/mistério igual ao ChronosVerso).
+3. Se a voz Piper cansar no formato longo, usar ElevenLabs gravado pelo usuário (o script aceita trocar os .wav em work/<tema>/voz/).
+4. Com a chave do Pexels funcionando, misturar vídeo real com IA pra reduzir o risco de "conteúdo inautêntico".
