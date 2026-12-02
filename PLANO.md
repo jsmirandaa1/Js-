@@ -101,3 +101,9 @@
 - Arquivos: `videos/cesio137_v2.mp4` (11min11s, 2 passadas a 900k para caber em <100 MB no GitHub), `videos/cesio137_v2_capa.jpg`, descrição + créditos em `roteiros/longo-cesio137-descricao.md`. Script: `tools/build_cesio_v2.py`.
 - Wikimedia limita muito (429): usar thumbs de tamanho padrão (1920/1280/960px) e pausas entre downloads. A Agência Brasil não tem banco de fotos do caso com licença livre.
 - Próximo: feedback do usuário sobre a v2 → publicar → decidir nome/linha do canal.
+
+### Atualização 02/12 – Césio-137 v3
+- Referências enviadas pelo usuário: "O MAIOR DESASTRE NUCLEAR DO BRASIL" (Fatos Desconhecidos), "CASO CÉSIO-137: O 'CHERNOBYL' BRASILEIRO" (Brasil Paralelo) e "O brilho da morte: 30 anos do césio 137" (Geovane Ázara). Usam fotos de arquivo/TV, entrevistas e apresentador: **nada disso pode ser reutilizado** (direitos de terceiros). Absorvemos só a linguagem.
+- v3 = v2 + tarjas de cinema (2.35:1) + grade azul-esverdeado + look de arquivo (sépia) nas cenas de 1987 + **mapas animados** (Brasil→Goiânia, Goiânia→Rio, Goiânia→Abadia; contornos do pacote npm world-atlas/Natural Earth, domínio público) + **trilha nova de piano e cordas** composta em MIDI (`tools/trilha_piano.py`, FluidSynth + FluidR3_GM, licença MIT), mais alta na abertura.
+- O usuário odiou a trilha sintetizada antiga: **não usar mais as trilhas de senoide.**
+- Arquivo: `videos/cesio137_v3.mp4` (11min11s, 98 MB) + `videos/cesio137_v3_capa.jpg`. Descrição/créditos: `roteiros/longo-cesio137-descricao.md` (acrescentar o crédito dos mapas: Natural Earth).

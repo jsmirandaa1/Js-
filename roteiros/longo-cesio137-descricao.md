@@ -29,6 +29,7 @@ Em memória de Leide das Neves Ferreira, Maria Gabriela Ferreira, Israel Baptist
 - "Local do Césio 137" – Ycaro Gouveia Ribeiro / Wikimedia Commons – domínio público
 - Parque Estadual Telma Ortegal – Wusel007 / Wikimedia Commons – CC0
 - Anúncio do aniversário de Goiânia (1987) – Wikimedia Commons – domínio público
+- Mapas: Natural Earth (domínio público). Trilha original composta para o vídeo.
 - Ilustrações geradas por IA (Stable Diffusion Turbo – Powered by Stability AI). Narração com voz sintética (ElevenLabs).
 
 ### Fontes
