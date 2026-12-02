@@ -121,9 +121,11 @@ for k, s in enumerate(shots): s[3] = k
 # ---------------- carregamento de imagens ----------------
 SW, SH = int(W * 1.16), int(H * 1.16)
 cache = {}
-def grade(im):
-    im = ImageEnhance.Contrast(im).enhance(1.06); im = ImageEnhance.Color(im).enhance(0.88)
-    return im
+def grade(im):  # look cinema: dessaturado, sombras puxando pro azul-esverdeado
+    im = ImageEnhance.Contrast(im).enhance(1.08); im = ImageEnhance.Color(im).enhance(0.78)
+    a = np.asarray(im).astype(np.float32); lum = a.mean(2, keepdims=True) / 255
+    a = a + (1 - lum) * np.array([-10, 4, 12]) + lum * np.array([8, 3, -6])
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 ARCH = set(range(5, 17)) | set(range(23, 32)) | {12, 13, 14}
 GLOW = {0, 1, 17, 18, 19, 20, 21, 22, 56, 60}
 def load_ai(fn):
@@ -193,8 +195,8 @@ def gfx(kind, args, p, T):
             if a > 0: d.text((W / 2, 400 + k * 120), n, font=F(SERIF, 70), fill=tuple(int(c * a) for c in WHT) + (255,), anchor="mm")
         d.line([(W / 2 - 160, 905), (W / 2 + 160, 905)], fill=(90, 95, 105), width=2)
     elif kind == "halflife":
-        x0, x1, y0, y1 = 260, 1700, 260, 860
-        d.text((W / 2, 150), "MEIA-VIDA DO CÉSIO-137: ~30 ANOS", font=F(ANTON, 72), fill=WHT, anchor="mm")
+        x0, x1, y0, y1 = 260, 1700, 280, 850
+        d.text((W / 2, 185), "MEIA-VIDA DO CÉSIO-137: ~30 ANOS", font=F(ANTON, 72), fill=WHT, anchor="mm")
         d.line([(x0, y1), (x1, y1)], fill=GRY, width=3); d.line([(x0, y0), (x0, y1)], fill=GRY, width=3)
         yrs = list(range(1987, 2288, 30))
         for k, yv in enumerate(yrs):
@@ -212,9 +214,9 @@ def gfx(kind, args, p, T):
             yr = 1987 + 300 * n / 400; pct = 100 * 0.5 ** (10 * n / 400)
             xe, ye = pts[-1]; d = ImageDraw.Draw(im); d.ellipse([xe - 10, ye - 10, xe + 10, ye + 10], fill=YEL)
             d.text((xe + 20, ye - 40), f"{int(yr)} · {pct:.1f}%", font=F(SANS, 36), fill=YEL, anchor="lm" if xe < 1400 else "rm")
-        if T > 4: d.text((W / 2, 980), "HOJE (2026): AINDA RESTA CERCA DE 40% DA RADIOATIVIDADE ORIGINAL", font=F(SANS, 34), fill=WHT, anchor="mm")
+        if T > 4: d.text((W / 2, 945), "HOJE (2026): AINDA RESTA CERCA DE 40% DA RADIOATIVIDADE ORIGINAL", font=F(SANS, 34), fill=WHT, anchor="mm")
     elif kind == "ines":
-        d.text((W / 2, 140), "ESCALA INTERNACIONAL DE EVENTOS NUCLEARES (INES)", font=F(ANTON, 60), fill=WHT, anchor="mm")
+        d.text((W / 2, 200), "ESCALA INTERNACIONAL DE EVENTOS NUCLEARES (INES)", font=F(ANTON, 60), fill=WHT, anchor="mm")
         cols = [(60, 140, 90), (90, 170, 80), (150, 190, 60), (220, 200, 40), (250, 160, 30), (250, 110, 30), (235, 70, 40), (210, 30, 40)]
         for k in range(8):
             a = min(1, max(0, (T - k * 0.35) / 0.4)); x = 300 + k * 170; hh = 80 + k * 70
@@ -224,8 +226,8 @@ def gfx(kind, args, p, T):
             x = 300 + 5 * 170 + 65; glow_text(d, im, (x, 900 - 430 - 70), "GOIÂNIA 1987", F(ANTON, 54), YEL, glow=YEL, r=10)
             d.polygon([(x - 18, 900 - 430 - 30), (x + 18, 900 - 430 - 30), (x, 900 - 430 - 6)], fill=YEL)
         if T > 4.6:
-            x = 300 + 7 * 170 + 65; d.text((x, 900 - 570 - 110), "CHERNOBYL", font=F(ANTON, 40), fill=WHT, anchor="mm")
-            d.text((x, 900 - 570 - 62), "FUKUSHIMA", font=F(ANTON, 40), fill=WHT, anchor="mm")
+            x = 300 + 7 * 170 + 65; d.text((x, 900 - 570 + 50), "CHERNOBYL", font=F(ANTON, 26), fill=WHT, anchor="mm")
+            d.text((x, 900 - 570 + 85), "FUKUSHIMA", font=F(ANTON, 26), fill=WHT, anchor="mm")
     elif kind in ("map_go", "map_rio", "map_abadia"):
         return mapa(kind, T)
     elif kind == "end":
@@ -263,7 +265,7 @@ def mapa(kind, T):
     for q in BR: d.polygon([proj(view, *p) for p in q], fill=(int(28 * a), int(44 * a), int(70 * a)), outline=(int(90 * a), int(160 * a), int(220 * a)))
     if kind == "map_go":
         if T > 0.4: pin(d, im, proj(view, *CITIES["GOIÂNIA"]), "GOIÂNIA · GO", T)
-        if T < 1.2: d.text((W / 2, 120), "BRASIL", font=F(ANTON, 70), fill=(150, 170, 200), anchor="mm")
+        if T < 1.2: d.text((W / 2, 190), "BRASIL", font=F(ANTON, 70), fill=(150, 170, 200), anchor="mm")
     elif kind == "map_rio":
         g = proj(view, *CITIES["GOIÂNIA"]); r = proj(view, *CITIES["RIO DE JANEIRO"])
         pin(d, im, g, "GOIÂNIA", T, right=False)
@@ -274,7 +276,7 @@ def mapa(kind, T):
             pts.append((mx, my))
         for j in range(0, len(pts) - 1, 2): d.line([pts[j], pts[j + 1]], fill=CYAN, width=6)
         if prog >= 1: pin(d, im, r, "RIO DE JANEIRO", T, col=CYAN)
-        if T > 2.0: d.text((W / 2, 960), "Hospital Naval Marcílio Dias", font=F(SANSR, 44), fill=WHT, anchor="mm")
+        if T > 2.0: d.text((W / 2, 920), "Hospital Naval Marcílio Dias", font=F(SANSR, 44), fill=WHT, anchor="mm")
     else:
         g = proj(view, *CITIES["GOIÂNIA"]); ab = proj(view, *CITIES["ABADIA DE GOIÁS"])
         d.ellipse([g[0] - 230, g[1] - 170, g[0] + 230, g[1] + 170], fill=(30, 46, 72), outline=(70, 110, 160), width=3)
@@ -295,8 +297,8 @@ def date_overlay(f, text, T):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     d.rectangle([0, H - 230, W, H], fill=(0, 0, 0, 0))
     font = F(MONO, 64 if len(text) > 6 else 110)
-    d.text((110, H - 150), t, font=font, fill=WHT + (255,), anchor="ls")
-    d.rectangle([110, H - 125, 110 + min(560, 18 * n + 40), H - 119], fill=YEL + (255,))
+    d.text((110, H - 210), t, font=font, fill=WHT + (255,), anchor="ls")
+    d.rectangle([110, H - 185, 110 + min(560, 18 * n + 40), H - 179], fill=YEL + (255,))
     f = f.convert("RGBA"); sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rectangle([0, H - 300, W, H], fill=(0, 0, 0, 120)); f.alpha_composite(sh.filter(ImageFilter.GaussianBlur(60)))
     f.alpha_composite(lay); return f.convert("RGB")
@@ -304,7 +306,7 @@ def date_overlay(f, text, T):
 def lower_third(cap, cred, a):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     f1, f2 = F(SANS, 36), F(SANSR, 24); w = max(d.textlength(cap, font=f1), d.textlength(cred, font=f2)) + 230
-    x, y = 80, H - 190
+    x, y = 80, H - 300
     d.rectangle([x, y, x + w, y + 112], fill=(8, 12, 20, int(215 * a)))
     d.rectangle([x, y, x + 8, y + 112], fill=YEL + (int(255 * a),))
     d.rectangle([x + 34, y + 22, x + 160, y + 54], fill=YEL + (int(255 * a),))
@@ -330,6 +332,7 @@ def card_img(c):
 CARDS = [(c, card_img(c)) for c in cards]
 
 XF = 0.6
+LB = 110
 def render_shot(s, t):
     a, b, pl, idx = s; T = t - a; p = (t - a) / max(0.1, b - a + XF)
     if pl[0] == "ai": return kb(get(pl[1], load_ai, pl[1]), idx, p, pl[2] if len(pl) > 2 else 0)
@@ -352,6 +355,7 @@ def frame(t):
             al = min(1, (t - c[1]) / 0.5, (c[1] + c[2] - t) / 0.5)
             ov = im if al >= 1 else Image.fromarray((np.array(im) * np.array([1, 1, 1, al])).astype(np.uint8))
             f = f.convert("RGBA"); f.alpha_composite(ov); f = f.convert("RGB")
+    dd = ImageDraw.Draw(f); dd.rectangle([0, 0, W, LB], fill=(0, 0, 0)); dd.rectangle([0, H - LB, W, H], fill=(0, 0, 0))  # tarjas de cinema
     if t < 1.2: f = Image.blend(Image.new("RGB", (W, H)), f, t / 1.2)
     if t > DUR - 2: f = Image.blend(Image.new("RGB", (W, H)), f, max(0, (DUR - t) / 2))
     return f
