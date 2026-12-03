@@ -126,6 +126,8 @@ Como fazer um vídeo novo NN:
 
 - 01/12: **Emoji (palavras) foi o melhor em conversão:** 1 short, ~270 views em 1h → **+3 inscritos** (>1%). Usuário aprovou 3 séries na mesma linha: **math01 — Emoji Math** (40 puzzles, valores dos emojis + ordem das operações, 10s), **phrases01 — Guess the Phrase by Emojis** (60 expressões americanas), **movies01 — Guess the Movie by Emojis** (60 filmes, só título em texto). Cada uma: longo + 20 shorts _yt/_soc + thumb + legendas (`tools/make_legendas.py`). Modo "math" no `build_guess.py`; nomes longos quebram em 2 linhas.
 
+- 03/12: Usuário: séries de emoji (math/phrases/movies) "não viraram muito". Pesquisa de novos formatos (YouTube bloqueado aqui; só busca web — dados fracos). Propostos (sem precisar saber resposta, máxima interação): **Blind Ranking** (ranquear itens sem ver os próximos), **Choose Your Gift / Pick a Box** (sorte: 3 caixas, revela prêmios), **Find the Odd Emoji** (ache o emoji diferente), **Would You Rather com %**, **Higher or Lower**.
+
 ## Próximos passos
 0. **FOCO ÚNICO: YouTube em inglês até monetizar.** Nada em português (decisão do usuário, 25/11 — evitar acúmulo). TikTok = só repost do mesmo arquivo, sem esforço extra.
    - Meta: entrar no Programa de Parcerias do YouTube (regra geral: 1.000 inscritos + 10 mi de views em Shorts em 90 dias, ou 4.000 h de exibição em vídeos longos; conferir no YouTube Studio › Ganhar dinheiro).
