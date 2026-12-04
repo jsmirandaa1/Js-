@@ -128,6 +128,8 @@ Como fazer um vídeo novo NN:
 
 - 03/12: Usuário: séries de emoji (math/phrases/movies) "não viraram muito". Pesquisa de novos formatos (YouTube bloqueado aqui; só busca web — dados fracos). Propostos (sem precisar saber resposta, máxima interação): **Blind Ranking** (ranquear itens sem ver os próximos), **Choose Your Gift / Pick a Box** (sorte: 3 caixas, revela prêmios), **Find the Odd Emoji** (ache o emoji diferente), **Would You Rather com %**, **Higher or Lower**.
 
+- 04/12: Referência **Geral Quiz** (1,49 mi inscritos, BR): playlists "Adivinhe em 0.1 segundos", "Charadas engraçadas", "Quiz de Libras", "Complete a logo", "Quiz Famosos". Produzidos em inglês: **flash01 — Guess in 0.1 Seconds** (imagem pisca 0.1s entre estática, 4 opções, replay em câmera lenta, revela; 100 rodadas ~13:28 + 10 shorts _yt/_soc) e **riddles01 — Funny Riddles** (40 charadas-piada americanas, 10 shorts _yt/_soc). `tools/build_flash.py`. Logo/famosos descartados (marca/direito de imagem); ASL precisa de imagens das mãos (não temos).
+
 ## Próximos passos
 0. **FOCO ÚNICO: YouTube em inglês até monetizar.** Nada em português (decisão do usuário, 25/11 — evitar acúmulo). TikTok = só repost do mesmo arquivo, sem esforço extra.
    - Meta: entrar no Programa de Parcerias do YouTube (regra geral: 1.000 inscritos + 10 mi de views em Shorts em 90 dias, ou 4.000 h de exibição em vídeos longos; conferir no YouTube Studio › Ganhar dinheiro).
