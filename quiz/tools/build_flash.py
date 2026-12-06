@@ -39,7 +39,8 @@ def riddle_round(i, seed):
     return dict(kind="riddle", i=i, q=q, ans=ok, opts=opts, ok=[o[1] for o in opts].index(ok))
 
 # tempos de uma rodada flash
-T_READY, T_FL, T_PICK, T_SLOW, T_REV = 1.4, D.FLASH if MODE == "flash" else 0, 3.0, 0.9, 2.1
+LOOP = getattr(D, "LOOP", False)
+T_READY, T_FL, T_PICK, T_SLOW, T_REV = (0.3, D.FLASH, 2.5, 0.85, 1.4) if LOOP else (1.4, D.FLASH if MODE == "flash" else 0, 3.0, 0.9, 2.1)
 def flash_dur(): return T_READY + 0.3 + T_PICK + T_SLOW + T_REV
 
 # ------------------------------------------------------------------ voz
@@ -83,9 +84,10 @@ def timeline_long():
 
 def timeline_short(k):
     TL = []; t = 0.0
-    rounds = [flash_round(7000 + k * 101 + j * 7, li) for j, li in enumerate(D.SHORT_LEVELS)] if MODE == "flash" else [riddle_round(k * 4 + j, 900 + k * 4 + j) for j in range(4)]
+    rounds = [flash_round(getattr(D, "SEED_BASE", 7000) + k * 101 + j * 7, li) for j, li in enumerate(D.SHORT_LEVELS)] if MODE == "flash" else [riddle_round(k * 4 + j, 900 + k * 4 + j) for j in range(4)]
     for j, rd in enumerate(rounds):
         rd.update(start=t, dur=rdur(rd), n_in=j, n_tot=len(rounds), mid=(j == len(rounds) // 2)); TL.append(rd); t += rd["dur"]
+    if LOOP: return TL, t
     ev = f"end_{PLAT}{k}"; d = dur(ev); TL.append(dict(kind="outro", start=t, dur=0.2 + d + 1.6, endv=ev)); t += TL[-1]["dur"]
     return TL, t
 
@@ -101,10 +103,13 @@ def audio(TL, total, path):
         if sc["kind"] == "intro": put(s0 + 0.4, "intro"); sfx(s0, "impact")
         elif sc["kind"] == "level": put(s0 + 0.3, f"lv{sc['li']}"); sfx(s0, "impact" if sc["li"] == 3 else "whoosh")
         elif sc["kind"] == "flash":
-            for j in range(3): sfx(s0 + 0.2 + j * 0.4, "tick")
+            if not LOOP:
+                for j in range(3): sfx(s0 + 0.2 + j * 0.4, "tick")
             sfx(s0 + T_READY, "whoosh"); put(s0 + T_READY + 0.35, "which")
             for j in range(3): sfx(s0 + T_READY + 0.3 + j, "tick2" if j == 2 else "tick")
-            t2 = s0 + T_READY + 0.3 + T_PICK; put(t2, "slow"); sfx(t2 + 0.2, "whoosh")
+            t2 = s0 + T_READY + 0.3 + T_PICK
+            if not LOOP: put(t2, "slow")
+            sfx(t2 + 0.2, "whoosh")
             t3 = t2 + T_SLOW; sfx(t3, "correct"); put(t3 + 0.15, f"n_{sc['e']}")
         elif sc["kind"] == "riddle":
             put(s0 + 0.3, f"q{sc['i']}"); t1 = s0 + 0.3 + dur(f"q{sc['i']}") + 0.3
@@ -116,7 +121,7 @@ def audio(TL, total, path):
     drone, pad, pulse, hats, kick = B.music(Nn)
     mus = drone * 0.8 + pad * 2.4 + pulse * 0.8 + hats * 0.7 + kick * 0.35
     duck = B.smooth(np.clip(B.smooth((np.abs(voice) > 0.02).astype(np.float32), 0.3) * 3, 0, 1), 0.2)
-    tt = np.arange(Nn) / SR; fade = np.clip(tt / 0.3, 0, 1) * np.clip((total - tt) / 1.0, 0, 1)
+    tt = np.arange(Nn) / SR; fade = np.ones(Nn) if LOOP else np.clip(tt / 0.3, 0, 1) * np.clip((total - tt) / 1.0, 0, 1)
     m = voice + mus * (0.42 - 0.27 * duck) * 0.55 * fade + fx * 0.8; m = np.tanh(m * 1.1) / np.tanh(1.1)
     import soundfile as sf; sf.write(path, m.astype(np.float32), SR)
 
@@ -158,7 +163,8 @@ def draw_flash(img, sc, tl, cx, cy, w_, h_, opt_xy, opt_wh, timer_xy, tscale, bi
     size = int(min(w_, h_) * (0.42 if sc["small"] else 0.78)); ox, oy = sc["pos"][0] * w_, sc["pos"][1] * h_
     t1 = T_READY; t2 = t1 + 0.3 + T_PICK; t3 = t2 + T_SLOW
     show_img = False; noise = False; label = None
-    if tl < t1 - 0.1:
+    if LOOP and tl < t1: noise = True
+    elif tl < t1 - 0.1:
         n = 3 - int(tl / (T_READY / 3 - 0.01)); label = str(max(1, n))
     elif tl < t1: noise = True
     elif tl < t1 + T_FL: show_img = True
@@ -222,6 +228,13 @@ def hook_img(txt):
     for i in ims: out.alpha_composite(i, ((out.width - i.width) // 2, y)); y += i.height - 40
     return out
 @functools.lru_cache(None)
+def mini_cta(plat):
+    yt = plat == "yt"; t_ = text_img("SUBSCRIBE FOR MORE" if yt else "FOLLOW FOR MORE", F("anton", 46), fill=WHITE, shadow=False)
+    e = emoji("bell" if yt else "point_right", 70); w_, h_ = t_.width + e.width + 70, 92
+    im = rrect((w_, h_), h_ // 2, (215, 30, 40, 235) if yt else (40, 40, 48, 235), (255, 255, 255, 255), 3)
+    im.alpha_composite(e, (22, 11)); im.alpha_composite(t_, (22 + e.width + 14, (h_ - t_.height) // 2)); return im
+
+@functools.lru_cache(None)
 def cta_pill(plat):
     yt = plat == "yt"; t_ = text_img("STILL PERFECT? " + ("SUBSCRIBE!" if yt else "FOLLOW!"), F("anton", 66), fill=WHITE, shadow=False)
     e = emoji("bell" if yt else "point_right", 104); w_, h_ = t_.width + e.width + 90, 136
@@ -269,7 +282,8 @@ def frame_short(k, t, TL):
     img = S.bg_v().copy(); S.particles(img, t, 0.4)
     sc = next((s for s in TL if s["start"] <= t < s["start"] + s["dur"]), TL[-1]); tl = t - sc["start"]
     if sc["kind"] in ("flash", "riddle"):
-        if sc.get("mid") and tl < 3.0: paste_c(img, cta_pill(PLAT), WS / 2, 190, scale=eback(tl / 0.35) * (1 + 0.04 * math.sin(tl * 7)))
+        if LOOP: paste_c(img, mini_cta(PLAT), WS / 2, 1790, scale=1 + 0.03 * math.sin(t * 5))
+        if not LOOP and sc.get("mid") and tl < 3.0: paste_c(img, cta_pill(PLAT), WS / 2, 190, scale=eback(tl / 0.35) * (1 + 0.04 * math.sin(tl * 7)))
         else: hi = hook_img(D.SHORT_HOOKS[k]); paste_c(img, hi, WS / 2, 190)
         if sc["kind"] == "flash":
             paste_c(img, lvl_chip(sc["li"]), WS / 2 - 190, 330); paste_c(img, text_img(f"PART {k+1}  •  {sc['n_in']+1}/{sc['n_tot']}", F("anton", 52), fill=WHITE), WS / 2 + 240, 330)
@@ -328,7 +342,7 @@ if __name__ == "__main__":
         p.stdin.close(); p.wait(); print("short", k + 1, PLAT, round(total, 1), flush=True); sys.exit()
     ensure_voice()
     from concurrent.futures import ThreadPoolExecutor
-    if MODE == "flash":
+    if MODE == "flash" and not LOOP:
         TL, total = timeline_long(); print("longo", round(total, 1), "s", flush=True)
         open(f"{OUT}/{LOTE}.srt", "w").write(srt_long()); audio(TL, total, f"{OUT}/long.wav")
         with ThreadPoolExecutor(4) as ex: list(ex.map(lambda i: subprocess.run([sys.executable, __file__, LOTE, "--part", str(i), "4"]), range(4)))
