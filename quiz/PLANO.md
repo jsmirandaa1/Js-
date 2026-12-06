@@ -132,6 +132,8 @@ Como fazer um vídeo novo NN:
 
 - 06/12: "Guess in 0.1 Seconds" com muitos likes rápido, mas shorts **travam em ~900–1.200 views** (teto do 1º lote de teste do Shorts). Diagnóstico provável: shorts longos (~50–65s) → % assistida baixa/pouco replay; 1,4s de contagem antes do 1º flash. Proposta: versão **LOOP de 15–25s** (2–3 rodadas, flash já no 1º segundo, final emenda no começo) e pedir métricas "Viewed vs swiped" e "% média assistida".
 
+- 06/12: 1º short LOOP (16s): ~400 views em 30 min, 3 likes, +1 inscrito. Discutido o que trava os LONGOS: CTR da thumb, retenção dos 30s iniciais (intro + tela de nível antes da 1ª pergunta), cansaço do padrão repetido em 8–13 min, falta de "ponte" shorts→longo (Vídeo relacionado/tela final/playlist), checar se está marcado "Made for kids" (mata recomendação). Próximos longos: começar DIRETO na 1ª pergunta (cold open), rodada bônus/checkpoint a cada ~2 min, testar thumbs com "Test & Compare".
+
 ## Próximos passos
 0. **FOCO ÚNICO: YouTube em inglês até monetizar.** Nada em português (decisão do usuário, 25/11 — evitar acúmulo). TikTok = só repost do mesmo arquivo, sem esforço extra.
    - Meta: entrar no Programa de Parcerias do YouTube (regra geral: 1.000 inscritos + 10 mi de views em Shorts em 90 dias, ou 4.000 h de exibição em vídeos longos; conferir no YouTube Studio › Ganhar dinheiro).
