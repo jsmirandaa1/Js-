@@ -130,6 +130,8 @@ Como fazer um vídeo novo NN:
 
 - 04/12: Referência **Geral Quiz** (1,49 mi inscritos, BR): playlists "Adivinhe em 0.1 segundos", "Charadas engraçadas", "Quiz de Libras", "Complete a logo", "Quiz Famosos". Produzidos em inglês: **flash01 — Guess in 0.1 Seconds** (imagem pisca 0.1s entre estática, 4 opções, replay em câmera lenta, revela; 100 rodadas ~13:28 + 10 shorts _yt/_soc) e **riddles01 — Funny Riddles** (40 charadas-piada americanas, 10 shorts _yt/_soc). `tools/build_flash.py`. Logo/famosos descartados (marca/direito de imagem); ASL precisa de imagens das mãos (não temos).
 
+- 06/12: "Guess in 0.1 Seconds" com muitos likes rápido, mas shorts **travam em ~900–1.200 views** (teto do 1º lote de teste do Shorts). Diagnóstico provável: shorts longos (~50–65s) → % assistida baixa/pouco replay; 1,4s de contagem antes do 1º flash. Proposta: versão **LOOP de 15–25s** (2–3 rodadas, flash já no 1º segundo, final emenda no começo) e pedir métricas "Viewed vs swiped" e "% média assistida".
+
 ## Próximos passos
 0. **FOCO ÚNICO: YouTube em inglês até monetizar.** Nada em português (decisão do usuário, 25/11 — evitar acúmulo). TikTok = só repost do mesmo arquivo, sem esforço extra.
    - Meta: entrar no Programa de Parcerias do YouTube (regra geral: 1.000 inscritos + 10 mi de views em Shorts em 90 dias, ou 4.000 h de exibição em vídeos longos; conferir no YouTube Studio › Ganhar dinheiro).
