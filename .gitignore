@@ -29,3 +29,6 @@ game28.dta
 
 # Log files
 warnings.log
+
+# Python cache
+__pycache__/
