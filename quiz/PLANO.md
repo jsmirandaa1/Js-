@@ -138,6 +138,8 @@ Como fazer um vídeo novo NN:
   - Entregue: longo + `.srt` + **3 thumbs pra Test & Compare** (A: HOW OLD IS YOUR BRAIN? AGE ??, B: Stroop "BLUE" em vermelho, C: ONLY GENIUSES GET 48/48) + **8 shorts LOOP** (1 por tipo de desafio, 3 desafios, 14–30s) _yt/_soc + legendas SEO em `roteiros/brainage01_legendas.md`. Scripts `tools/build_brainage.py`, `tools/brainage01_data.py`, `tools/thumb_brainage01.py`.
   - Como postar: longo primeiro (com as 3 thumbs no Test & Compare), depois 2 shorts/dia com **Vídeo relacionado = brainage01**. Se pegar, vira SÉRIE: "Brain Age Test 2", "Mental Age Test", "Are You Smarter Than a 10 Year Old?".
 
+- 17/12: **brainage02**: lote 2 de 8 shorts LOOP do Brain Age Test (mesmos tipos, desafios inéditos via `SEED` no data, ganchos novos). Servem de isca pro longo brainage01 (Vídeo relacionado). `build_brainage.py` ganhou `SEED` e `--shorts-only`. Legendas em `roteiros/brainage02_legendas.md`.
+
 ## Próximos passos
 - **AGORA (11/12):** postar brainage01 (longo + Test & Compare com 3 thumbs) e os 8 shorts com Vídeo relacionado apontando pro longo. Depois de 48h, mandar print de: CTR, retenção dos 30s iniciais, origem do tráfego e "Viewed vs swiped" dos shorts. Se for bem → brainage02 e refazer os longos antigos no formato cold open.
 0. **FOCO ÚNICO: YouTube em inglês até monetizar.** Nada em português (decisão do usuário, 25/11 — evitar acúmulo). TikTok = só repost do mesmo arquivo, sem esforço extra.

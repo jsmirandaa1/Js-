@@ -20,6 +20,7 @@ OUT = f"/tmp/claude-0/{LOTE}"; os.makedirs(OUT, exist_ok=True)
 VN = lambda k: f"{LOTE}_{k}"
 PLAT = "yt"
 emo = BF.emo
+SEED = getattr(D, "SEED", 0)
 ALL = [(g, e, n) for g, items in D.GROUPS.items() for e, n in items]
 NAME = lambda e: D.MEM_NAMES.get(e, e)
 
@@ -184,7 +185,7 @@ def cdur(c): pre, T, R_ = phases(c); return pre + T + R_
 def all_challenges():
     out = []
     for ri, (k, *_ ) in enumerate(D.ROUNDS):
-        for j in range(D.PER_ROUND): out.append((ri, gen(k, min(2, j // 2), 300 + ri * 97 + j * 13)))
+        for j in range(D.PER_ROUND): out.append((ri, gen(k, min(2, j // 2), SEED + 300 + ri * 97 + j * 13)))
     return out
 
 def timeline_long():
@@ -203,14 +204,14 @@ def timeline_long():
 def timeline_short(k):
     TL = []; t = 0.0; kind = D.ROUNDS[k][0]
     for j, lvl in enumerate([1, 2, 2]):
-        c = gen(kind, lvl, 5000 + k * 71 + j * 11); sc = dict(kind="ch", c=c, ri=k, gi=j, start=t, dur=cdur(c)); TL.append(sc); t += sc["dur"]
+        c = gen(kind, lvl, SEED + 5000 + k * 71 + j * 11); sc = dict(kind="ch", c=c, ri=k, gi=j, start=t, dur=cdur(c)); TL.append(sc); t += sc["dur"]
     return TL, t
 
 # ------------------------------------------------------------------ voz e áudio
 def ensure_voice():
     want = {VN("cold"): D.COLD_V, VN("half"): D.HALF_V, VN("result"): D.RESULT_V, VN("outro"): D.OUTRO_V}
     for i, r in enumerate(D.ROUNDS): want[VN(f"r{i}")] = r[3]
-    says = {c["say"] for _, c in all_challenges()} | {gen(D.ROUNDS[k][0], lvl, 5000 + k * 71 + j * 11)["say"] for k in range(len(D.ROUNDS)) for j, lvl in enumerate([1, 2, 2])}
+    says = {c["say"] for _, c in all_challenges()} | {gen(D.ROUNDS[k][0], lvl, SEED + 5000 + k * 71 + j * 11)["say"] for k in range(len(D.ROUNDS)) for j, lvl in enumerate([1, 2, 2])}
     for s_ in says: want[VN(f"a_{s_}")] = s_ + "!"
     todo = {k: v for k, v in want.items() if k not in B.META or B.META[k]["text"] != v}
     if not todo: return
@@ -337,6 +338,11 @@ if __name__ == "__main__":
         for f in range(int(total * FPS)): p.stdin.write(frame_short(k, f / FPS, TL).tobytes())
         p.stdin.close(); p.wait(); print("short", k + 1, PLAT, round(total, 1), flush=True); sys.exit()
     ensure_voice()
+    from concurrent.futures import ThreadPoolExecutor
+    if "--shorts-only" in sys.argv:
+        jobs = [(k, p_) for k in range(len(D.ROUNDS)) for p_ in ("yt", "soc")]
+        with ThreadPoolExecutor(4) as ex: list(ex.map(lambda j: subprocess.run([sys.executable, __file__, LOTE, "--short", str(j[0]), j[1]]), jobs))
+        print("TUDO OK", flush=True); sys.exit()
     from concurrent.futures import ThreadPoolExecutor
     TL, total = timeline_long(); print("longo", round(total, 1), "s", flush=True)
     open(f"{OUT}/{LOTE}.srt", "w").write(srt_long()); audio(TL, total, f"{OUT}/long.wav")
