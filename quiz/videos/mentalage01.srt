@@ -1,0 +1,239 @@
+1
+00:00:00,300 --> 00:00:04,126
+Mental age test! Forty-eight challenges. Keep count. Go!
+
+2
+00:00:04,426 --> 00:00:09,172
+Round one: the color trap! Don't read the word. Pick the COLOR it's written in!
+
+3
+00:00:12,522 --> 00:00:14,572
+Green!
+
+4
+00:00:17,922 --> 00:00:19,972
+Purple!
+
+5
+00:00:22,922 --> 00:00:24,972
+Red!
+
+6
+00:00:27,922 --> 00:00:29,972
+Pink!
+
+7
+00:00:32,522 --> 00:00:34,572
+Orange!
+
+8
+00:00:37,122 --> 00:00:39,172
+Green!
+
+9
+00:00:39,472 --> 00:00:45,098
+Round two: speed vision! Each picture flashes for a split second. Which one was it?
+
+10
+00:00:49,498 --> 00:00:51,548
+Onion!
+
+11
+00:00:55,948 --> 00:00:57,998
+Turkey!
+
+12
+00:01:02,398 --> 00:01:04,448
+Donkey!
+
+13
+00:01:08,848 --> 00:01:10,898
+Chicken!
+
+14
+00:01:15,298 --> 00:01:17,348
+Jellyfish!
+
+15
+00:01:21,748 --> 00:01:23,798
+Pineapple!
+
+16
+00:01:24,098 --> 00:01:29,073
+Round three: quick math! No calculator. Solve it before time runs out!
+
+17
+00:01:34,723 --> 00:01:36,773
+24!
+
+18
+00:01:42,423 --> 00:01:44,473
+48!
+
+19
+00:01:50,623 --> 00:01:52,673
+2!
+
+20
+00:01:58,823 --> 00:02:00,873
+26!
+
+21
+00:02:07,523 --> 00:02:09,573
+54!
+
+22
+00:02:16,223 --> 00:02:18,273
+19!
+
+23
+00:02:18,573 --> 00:02:23,372
+Round four: memory! Memorize the emojis, then find the missing one!
+
+24
+00:02:32,022 --> 00:02:34,072
+Apple!
+
+25
+00:02:42,722 --> 00:02:44,772
+Snowman!
+
+26
+00:02:52,922 --> 00:02:54,972
+Sun!
+
+27
+00:03:03,122 --> 00:03:05,172
+Crown!
+
+28
+00:03:13,322 --> 00:03:15,372
+Pizza!
+
+29
+00:03:23,522 --> 00:03:25,572
+Balloon!
+
+30
+00:03:25,872 --> 00:03:30,943
+Halftime! Twenty-four points or more? Your mind is younger than you think!
+
+31
+00:03:31,243 --> 00:03:35,162
+Round five: count fast! You only get a couple of seconds!
+
+32
+00:03:42,312 --> 00:03:44,362
+5!
+
+33
+00:03:51,512 --> 00:03:53,562
+6!
+
+34
+00:04:00,312 --> 00:04:02,362
+7!
+
+35
+00:04:09,112 --> 00:04:11,162
+7!
+
+36
+00:04:17,712 --> 00:04:19,762
+6!
+
+37
+00:04:26,312 --> 00:04:28,362
+7!
+
+38
+00:04:28,662 --> 00:04:32,850
+Round six: spot the odd one! Which box has something different?
+
+39
+00:04:38,000 --> 00:04:40,050
+Box B!
+
+40
+00:04:45,200 --> 00:04:47,250
+Box A!
+
+41
+00:04:52,400 --> 00:04:54,450
+Box C!
+
+42
+00:04:59,600 --> 00:05:01,650
+Box D!
+
+43
+00:05:07,800 --> 00:05:09,850
+Box D!
+
+44
+00:05:16,000 --> 00:05:18,050
+Box C!
+
+45
+00:05:18,350 --> 00:05:21,900
+Round seven: patterns! Find the rule. What comes next?
+
+46
+00:05:27,550 --> 00:05:29,600
+64!
+
+47
+00:05:35,250 --> 00:05:37,300
+31!
+
+48
+00:05:43,450 --> 00:05:45,500
+30!
+
+49
+00:05:51,650 --> 00:05:53,700
+32!
+
+50
+00:06:00,350 --> 00:06:02,400
+16!
+
+51
+00:06:09,050 --> 00:06:11,100
+22!
+
+52
+00:06:11,400 --> 00:06:16,132
+Final round: the final boss! Everything mixed, and harder. Good luck!
+
+53
+00:06:18,682 --> 00:06:20,732
+Green!
+
+54
+00:06:27,382 --> 00:06:29,432
+43!
+
+55
+00:06:35,982 --> 00:06:38,032
+9!
+
+56
+00:06:44,182 --> 00:06:46,232
+Box B!
+
+57
+00:06:54,382 --> 00:06:56,432
+Gem!
+
+58
+00:06:58,982 --> 00:07:01,032
+Yellow!
+
+59
+00:07:01,332 --> 00:07:23,735
+Time for your mental age! Count your points. Forty-four or more: your mental age is eighteen. Genius! Thirty-six to forty-three: twenty-five. Sharp! Twenty-seven to thirty-five: thirty-five. Solid! Eighteen to twenty-six: fifty. You need coffee! Nine to seventeen: sixty-five. And eight or less: ninety! Grandpa mode!
+
+60
+00:07:24,035 --> 00:07:31,880
+What's your mental age? Comment below, and subscribe to BrainRush Quiz for more brain tests!

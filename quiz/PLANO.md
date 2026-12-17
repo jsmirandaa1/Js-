@@ -140,6 +140,8 @@ Como fazer um vídeo novo NN:
 
 - 17/12: **brainage02**: lote 2 de 8 shorts LOOP do Brain Age Test (mesmos tipos, desafios inéditos via `SEED` no data, ganchos novos). Servem de isca pro longo brainage01 (Vídeo relacionado). `build_brainage.py` ganhou `SEED` e `--shorts-only`. Legendas em `roteiros/brainage02_legendas.md`.
 
+- 17/12: Usuário pediu vídeo LONGO pra postar já. **mentalage01 — "What's Your Mental Age? | Mental Age Test | 48 Brain Challenges"** (7:32): mesmo motor do Brain Age, 48 desafios inéditos (`SEED=9000`), rodadas em outra ordem (Color Trap abre), mira a busca "mental age test". 3 thumbs novas pro Test & Compare (bebê × vovô "18 OR 90?", "YOU ARE ?? YEARS", Stroop GREEN roxo "90% FAIL"). `build_brainage.py` agora tem títulos configuráveis (COLD_T/RESULT_T/OUTRO_T) e `--long-only`. Corrigido "→" que virava quadradinho na intro do Color Trap (o brainage01 já renderizado tem esse quadradinho por ~4s na rodada 2).
+
 ## Próximos passos
 - **AGORA (11/12):** postar brainage01 (longo + Test & Compare com 3 thumbs) e os 8 shorts com Vídeo relacionado apontando pro longo. Depois de 48h, mandar print de: CTR, retenção dos 30s iniciais, origem do tráfego e "Viewed vs swiped" dos shorts. Se for bem → brainage02 e refazer os longos antigos no formato cold open.
 0. **FOCO ÚNICO: YouTube em inglês até monetizar.** Nada em português (decisão do usuário, 25/11 — evitar acúmulo). TikTok = só repost do mesmo arquivo, sem esforço extra.
