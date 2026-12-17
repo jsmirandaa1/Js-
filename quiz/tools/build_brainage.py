@@ -268,14 +268,14 @@ def frame_long(t):
     img = B.background().copy(); B.particles(img, t, 0.4)
     sc = next((s for s in TLL if s["start"] <= t < s["start"] + s["dur"]), TLL[-1]); tl = t - sc["start"]
     if sc["kind"] == "cold":
-        paste_c(img, BF.gt("HOW OLD IS", 140), W / 2, 380, scale=eback(tl / 0.35)); paste_c(img, BF.gt("YOUR BRAIN?", 160, True), W / 2, 560, scale=eback((tl - 0.15) / 0.35))
+        ct = getattr(D, "COLD_T", ("HOW OLD IS", "YOUR BRAIN?")); paste_c(img, BF.gt(ct[0], 140), W / 2, 380, scale=eback(tl / 0.35)); paste_c(img, BF.gt(ct[1], 160, True), W / 2, 560, scale=eback((tl - 0.15) / 0.35))
         paste_c(img, emoji("brain", 200), W / 2, 790, scale=eback((tl - 0.3) / 0.35) if tl > 0.3 else 0.01)
     elif sc["kind"] == "round":
         k, name, icon, _ = D.ROUNDS[sc["ri"]]
         paste_c(img, emoji(icon, 220), W / 2, 330, scale=eback(tl / 0.4)); paste_c(img, BF.gt(f"ROUND {sc['ri']+1}", 120), W / 2, 540, scale=eback((tl - 0.1) / 0.4))
         paste_c(img, BF.gt(name, 150, True), W / 2, 700, scale=eback((tl - 0.25) / 0.4))
-        if sc["ri"] == 1 and tl > 1.0:
-            paste_c(img, text_img("BLUE", F("anton", 120), fill=D.COLORS[0][1]), W / 2 - 160, 900); paste_c(img, text_img("→  RED", F("anton", 80), fill=WHITE), W / 2 + 140, 900)
+        if k == "stroop" and tl > 1.0:
+            paste_c(img, text_img("BLUE", F("anton", 120), fill=D.COLORS[0][1]), W / 2 - 160, 900); paste_c(img, text_img("= RED!", F("anton", 80), fill=WHITE), W / 2 + 110, 900)
     elif sc["kind"] == "half":
         paste_c(img, BF.gt("HALFTIME!", 170), W / 2, 420, scale=eback(tl / 0.4)); paste_c(img, B.pill("24+ POINTS? GREAT BRAIN!", 56), W / 2, 640, scale=eback((tl - 0.4) / 0.4))
     elif sc["kind"] == "ch":
@@ -283,14 +283,14 @@ def frame_long(t):
         draw_challenge(img, c, tl, (600, 560), (1000, 760), (1500, 230), 58, lambda j: (1500, 390 + j * 150), (700, 125), (1500, 985), 0.55)
         paste_c(img, text_img("KEEP COUNT: +1 FOR EACH CORRECT ANSWER", F("bebas", 40), fill=(170, 170, 170), spacing=3), 600, 1015)
     elif sc["kind"] == "result":
-        paste_c(img, BF.gt("YOUR BRAIN AGE", 110), W / 2, 110, scale=eback(tl / 0.4)); paste_c(img, emoji("brain", 180), 260, 560 + 10 * math.sin(tl * 3))
+        paste_c(img, BF.gt(getattr(D, "RESULT_T", "YOUR BRAIN AGE"), 110), W / 2, 110, scale=eback(tl / 0.4)); paste_c(img, emoji("brain", 180), 260, 560 + 10 * math.sin(tl * 3))
         paste_c(img, emoji("old_man", 160), 1680, 820, scale=eback((tl - 12) / 0.4) if tl > 12 else 0.01)
         voc = dur("result"); per = (voc - 2.5) / len(D.AGES)
         for i, (rng, age, lab) in enumerate(D.AGES):
             ts = 0.5 + 2.5 + i * per
             if tl > ts - 0.2: on = ts <= tl < ts + per or (i == 0 and tl >= 0.5 + voc); paste_c(img, age_row(rng, age, lab, on), W / 2 + 60, 250 + i * 125, scale=eout((tl - ts + 0.2) / 0.3))
     else:
-        lg = B.logo(1.0); paste_c(img, lg, W / 2, 330, scale=0.9); paste_c(img, BF.gt("WHAT'S YOUR BRAIN AGE?", 96), W / 2, 590, scale=eback(tl / 0.4))
+        lg = B.logo(1.0); paste_c(img, lg, W / 2, 330, scale=0.9); paste_c(img, BF.gt(getattr(D, "OUTRO_T", "WHAT'S YOUR BRAIN AGE?"), 96), W / 2, 590, scale=eback(tl / 0.4))
         if tl > 1.0: paste_c(img, B.sub_btn(), W / 2, 800, scale=eback((tl - 1.0) / 0.4))
     return img.convert("RGB")
 
@@ -351,6 +351,7 @@ if __name__ == "__main__":
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/parts.txt", "-i", f"{OUT}/long.wav", "-c:v", "libx264", "-preset", "medium", "-crf", "23",
                     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", f"{OUT}/{LOTE}.mp4"], check=True)
     print("LONGO OK", flush=True)
+    if "--long-only" in sys.argv: sys.exit()
     jobs = [(k, p_) for k in range(len(D.ROUNDS)) for p_ in ("yt", "soc")]
     with ThreadPoolExecutor(4) as ex: list(ex.map(lambda j: subprocess.run([sys.executable, __file__, LOTE, "--short", str(j[0]), j[1]]), jobs))
     print("TUDO OK", flush=True)
